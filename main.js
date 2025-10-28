@@ -1,5 +1,5 @@
 
-import { writeFileSync } from "fs";
+import { writeFileSync, fstatSync, openSync, closeSync } from "fs";
 const obj = {
     age: 26,
     randNum16: 256,
@@ -290,7 +290,7 @@ function J() {
     // console.log(str)
     // console.log(JSON.parse(str))
     let end = process.hrtime.bigint();
-    samples["JSON"].push(`Time(JSON): ${(end - start) / 1000000n} ms`)
+    samples["JSON"].push((end - start) / 1000000n)
 
 }
 
@@ -300,7 +300,7 @@ function T() {
     // console.log(b)
     ungen(b)
     let end = process.hrtime.bigint();
-    samples["TEMU"].push(`Time(TEMU): ${(end - start) / 1000000n} ms`)
+    samples["TEMU"].push((end - start) / 1000000n)
 }
 // equal(deserKeys(gen(obj)), 6)
 let WARMUP = 100_000
@@ -319,7 +319,7 @@ for (let i = 0; i < sample; i++) {
     T();
 }
 
-console.dir(samples)
+console.log("milliseconds: ",samples)
 
 
 // writeFileSync("./obj.json", JSON.stringify(obj))
@@ -337,3 +337,11 @@ console.log(ungen(c))
  */
 
 writeFileSync("./obj2.bin", gen(obj, true), { encoding: "binary" })
+
+const f = ["obj.json", "obj.bin", "obj2.bin"]
+f.forEach((f)=> {
+    const fd = openSync(f)
+    console.log(f,  fstatSync(fd).size, " kb")
+    closeSync(fd)
+})
+

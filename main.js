@@ -263,9 +263,9 @@ function unserData(buf) {
  * 
  * @param {Buffer} buf 
  */
-function ungen(buf, protocol = false) {
+function ungen(buf, protocol = false) { // prob should have called it parse
     let d;
-    if (!protocol) {
+    if (!protocol) { // direct object to binary no protocol
         const keysLen = buf.readInt16BE(0)
         const keys = buf.subarray(0, keysLen)
         // console.log(keys)

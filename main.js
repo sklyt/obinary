@@ -1,5 +1,4 @@
 
-import { equal } from "assert";
 import { writeFileSync } from "fs";
 const obj = {
     age: 26,

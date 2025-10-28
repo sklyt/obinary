@@ -97,6 +97,7 @@ function seNumber(num) {
         buf = Buffer.allocUnsafe(5)
         buf.writeInt8(TYPES.numF, 0)
         buf.writeFloatBE(num, 1)
+        return buf;
 
     }
 

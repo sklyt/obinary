@@ -183,7 +183,7 @@ function gen(obj, protocol = false) {
         if (b) {
             b.copy(dataBuf, writer, 0)
             writer += b.length;
-            // cache.delete(key)
+            cache.delete(key)
         }
 
 

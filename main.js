@@ -69,7 +69,7 @@ function serKeys(keys) {
 
 
 function deserKeys(buf) {
-    const keysLen = buf.readUInt16BE(0)
+    // const keysLen = buf.readUInt16BE(0)
     let reader = 2;
     let keys = []
     while (reader < buf.length) {

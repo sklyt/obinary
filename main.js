@@ -161,6 +161,7 @@ function gen(obj, protocol = false) {
                 cache.set(key, buf)
                 break;
             case "boolean":
+                // just a number UINT8(1 - true, 0 - false)
                 break;
             case "object":
                 break;
@@ -335,5 +336,4 @@ console.log(ungen(c))
 <Buffer 00 2b 03 61 67 65 09 72 61 6e 64 4e 75 6d 31 36 09 72 61 6e 64 4e 75 6d 33 32 05 68 65 6c 6c 6f 0a 74 68 69 73 69 73 61 73 74 72 02 1a 04 00 00 3e 80 ... 36 more bytes>
  */
 
-// writeFileSync("./obj.json", JSON.stringify(obj))c
 writeFileSync("./obj2.bin", gen(obj, true), { encoding: "binary" })
